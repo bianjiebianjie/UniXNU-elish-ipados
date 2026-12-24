@@ -24,7 +24,7 @@ uefi_platform = "ready"
 # both GPT copies were validated against their CRCs on 2026-11-23.
 [userdata]
 first_lba = 6619136
-last_lba = 61870314
+last_lba = 34572282
 lba_bytes = 4096
 
 [kernel]
@@ -121,7 +121,7 @@ loader = "firmware"
 tools = true
 # The DTS exposes the measured DRAM envelope. DarwinBoot derives usable pages
 # from the live UEFI map and writes exclusions for XNU at handoff.
-dram_size = "0x200000000"
+dram_size = "0x180000000"
 # Automatically start the only XNU entry after the UEFI menu countdown.
 timeout = 3
 boot_menu_theme = "oc-like"
