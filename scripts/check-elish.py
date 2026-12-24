@@ -95,13 +95,13 @@ def main():
         if has_memory and memory_ready:
             normalized_dts = " ".join(dts.split())
             measured_banks = (
-                "reg = <0x00000000 0x80000000 0x00000000 0x3bb00000 "
-                "0x00000000 0xc0000000 0x00000001 0xc0000000>;"
+                "reg = <0x00000000 0x80000000 0x00000000 0x3cc00000 "
+                "0x00000000 0xc0000000 0x00000001 0x40000000>;"
             )
             payload_size = board.get("payload", {}).get("dram_size")
             excluded_slots = board.get("payload", {}).get("adt", {}).get("owned_memory_excluded_ranges", 0)
             series = (device / "patches/xnu/series").read_text(encoding="utf-8")
-            if measured_banks not in normalized_dts or payload_size != "0x200000000":
+            if measured_banks not in normalized_dts or payload_size != "0x180000000":
                 errors.append("the elish DTS and payload.dram_size must match both measured DRAM banks")
             if not isinstance(excluded_slots, int) or not 1 <= excluded_slots <= 256:
                 errors.append("the elish memory handoff requires 1 to 256 XNU excluded-range slots")
