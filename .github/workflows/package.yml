@@ -22,8 +22,8 @@ concurrency:
 jobs:
   package:
     # Hosted ARM64 runners were repeatedly not acquired (GitHub capacity).
-    # macos-26-intel is the newer official Intel runner; the build cross-compiles ARM64 targets.
-    runs-on: macos-26-intel
+    # macos-15-intel is the other official public Intel runner; cross-compile ARM64 targets.
+    runs-on: macos-15-intel
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
