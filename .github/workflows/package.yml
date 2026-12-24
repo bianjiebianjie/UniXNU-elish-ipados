@@ -51,7 +51,12 @@ jobs:
       - name: tools
         run: |
           set -euo pipefail
-          brew install dtc llvm lld cmake mtools
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          export HOMEBREW_NO_INSTALL_UPGRADE=1
+          export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+          # cmake 4.4.3 is preinstalled on the macOS 26 Intel image. Do not let
+          # brew try to upgrade it (that built CMake from source on the runner).
+          brew install dtc llvm lld mtools
           # Install the official IPsw x86_64 release directly: blacktop/tap/ipsw
           # is rejected by Homebrew audit on the Intel runner. Pin release v3.1.742.
           IPSW_TGZ="$RUNNER_TEMP/ipsw_3.1.742_macOS_x86_64.tar.gz"
