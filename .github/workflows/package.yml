@@ -53,10 +53,11 @@ jobs:
           set -euo pipefail
           export HOMEBREW_NO_AUTO_UPDATE=1
           export HOMEBREW_NO_INSTALL_CLEANUP=1
-          # Use the runner's preinstalled LLVM 20 instead of latest llvm/lld,
-          # which have no x86_64 bottle and would upgrade CMake from source.
-          brew pin cmake || true
-          brew install dtc mtools lld@20
+          # Use the runner's preinstalled LLVM 20 instead of latest llvm/lld.
+          # Homebrew's dependency resolver wants to upgrade CMake/LZ4/xz/zstd
+          # from source on this Intel image; those tools are already installed.
+          # --ignore-dependencies installs only the required bottles/source tool.
+          brew install --ignore-dependencies dtc mtools lld@20
           # Install the official IPsw x86_64 release directly: blacktop/tap/ipsw
           # is rejected by Homebrew audit on the Intel runner. Pin release v3.1.742.
           IPSW_TGZ="$RUNNER_TEMP/ipsw_3.1.742_macOS_x86_64.tar.gz"
